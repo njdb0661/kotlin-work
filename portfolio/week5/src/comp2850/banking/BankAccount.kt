@@ -29,20 +29,14 @@ abstract class BankAccount(val holder: String) {
 class StudentAccount(holder: String) : BankAccount(holder) {
     var overdraft: Int = 0
         set(value) {
-            if (value < 0 || value > 100) {
-                throw IllegalArgumentException("Overdraft must be in range 0 to 100")
-            }
-            field = value;
+            require(value >= 0 && value <= 100) { "Overdraft must be in range 0 to 100" }
+            field = value
         }
     
     override fun withdraw(amount: Int) {
-        if (amount <= 0) {
-            throw IllegalArgumentException("Withdrawal amount must be greater than 0")
-        }
+        require(amount > 0) { "Withdrawal amount must be greater than 0" }
 
-        if (balance - amount < -overdraft) {
-            throw IllegalArgumentException("Insufficient funds for withdrawal")
-        }
+        require(balance - amount >= -overdraft) { "Insufficient funds for withdrawal" }
 
         balance = balance - amount
     }

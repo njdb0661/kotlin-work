@@ -15,7 +15,7 @@ class StudentAccount(holder: String) : BankAccount(holder) {
         balance = balance - amount
     }
 
-    override fun withdrawalsAllowed() : Boolean {
+    fun withdrawalsAllowed() : Boolean {
         if (balance > -overdraft) {
             return true
         }
